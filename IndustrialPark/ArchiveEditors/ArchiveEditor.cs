@@ -62,6 +62,12 @@ public partial class ArchiveEditor : OwnerFocusForm
     public ArchiveEditor(string filePath, Platform scoobyPlatform)
     {
         InitializeComponent();
+
+        // Edit > Import Crash NSF...: a Crash Bandicoot level's entries, with CENT and CENV assets for its zones
+        importCrashNSFToolStripMenuItem = new ToolStripMenuItem("Import Crash NSF...");
+        importCrashNSFToolStripMenuItem.Click += importCrashNSFToolStripMenuItem_Click;
+        editToolStripMenuItem.DropDownItems.Insert(editToolStripMenuItem.DropDownItems.IndexOf(importMultipleAssetsToolStripMenuItem) + 1, importCrashNSFToolStripMenuItem);
+
         statusStrip1.LayoutCompleted += (sender, e) => UpdateFilePathStatus();
         UpdateFilePathStatus();
 
@@ -646,6 +652,27 @@ public partial class ArchiveEditor : OwnerFocusForm
             OnEditorUpdate();
             SetSelectedAssets(assets);
         }
+    }
+
+    private ToolStripMenuItem importCrashNSFToolStripMenuItem;
+
+    private void importCrashNSFToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        (List<Section_AHDR> AHDRs, bool overwrite, string report) = ArchiveEditors.ImportNSF.GetAssets(archive.Game, archive.Platform);
+        if (AHDRs == null)
+            return;
+
+        if (AHDRs.Count > 0 && ConfirmAssetTypes(AHDRs.Select(ahdr => ahdr.assetType)))
+        {
+            BeginTransaction();
+            var assets = archive.ImportAssets(AHDRs, SelectedLayerIndex, overwrite);
+            EndTransaction();
+
+            OnEditorUpdate();
+            SetSelectedAssets(assets);
+        }
+
+        new ScrollableMessageBox("Import Crash NSF", report).Show(this);
     }
 
     private void generateToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1599,6 +1626,8 @@ public partial class ArchiveEditor : OwnerFocusForm
         importTxdToolStripMenuItem.Enabled = canImportAssetsToLayer;
         importModelsToolStripMenuItem.Enabled = canImportAssetsToLayer;
         importMultipleAssetsToolStripMenuItem.Enabled = canImportAssetsToLayer;
+        if (importCrashNSFToolStripMenuItem != null)
+            importCrashNSFToolStripMenuItem.Enabled = canImportAssetsToLayer;
 
         toolStripMenuItem_Import.Enabled = buttonImportAsset.Enabled = canImportAssetsToLayer;
         toolStripMenuItem_Paste.Enabled = buttonPasteAssets.Enabled = canImportAssetsToLayer;

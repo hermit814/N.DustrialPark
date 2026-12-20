@@ -389,4 +389,8 @@ public enum AssetTemplate
     Pole_Swing,
     CObject_SpringBoard,
     Tightrope,
+
+    // Crash Bandicoot support (evilengine)
+    Crash_Entity,
+    Crash_Environment,
 }

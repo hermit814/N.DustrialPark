@@ -1022,6 +1022,10 @@ public class AssetFactory
                 return new DynaEnemyIN2Scientist(assetName, position);
             case AssetTemplate.Shooter:
                 return new DynaEnemyIN2Shooter(assetName, position);
+            case AssetTemplate.Crash_Entity:
+                return new AssetCENT(assetName, position);
+            case AssetTemplate.Crash_Environment:
+                return new AssetCENV(assetName);
         }
         MessageBox.Show("Unsupported template");
         return null;

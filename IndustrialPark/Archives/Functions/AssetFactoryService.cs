@@ -468,6 +468,13 @@ public static class AssetFactoryService
         });
         #endregion
 
+        ToolStripMenuItem crash = new ToolStripMenuItem("Crash");
+        crash.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            GetTemplateMenuItem(AssetTemplate.Crash_Entity, eventHandler),
+            GetTemplateMenuItem(AssetTemplate.Crash_Environment, eventHandler),
+        });
+
         ToolStripMenuItem others = new ToolStripMenuItem("Other");
         others.DropDownItems.AddRange(new ToolStripItem[]
         {
@@ -505,7 +512,7 @@ public static class AssetFactoryService
         if (pasteClipboard)
             menu.DropDownItems.Add(GetTemplateMenuItem(AssetTemplate.Paste_Clipboard, eventHandler));
 
-        menu.DropDownItems.AddRange([controllers, placeable, new ToolStripSeparator(), scooby, bfbb, tssm, incredibles, rotu, ratproto, new ToolStripSeparator(), others]);
+        menu.DropDownItems.AddRange([controllers, placeable, new ToolStripSeparator(), scooby, bfbb, tssm, incredibles, rotu, ratproto, crash, new ToolStripSeparator(), others]);
 
         var result = new List<ToolStripMenuItem>();
         foreach (var i in menu.DropDownItems)
@@ -535,6 +542,8 @@ public static class AssetFactoryService
         return template switch
         {
             AssetTemplate.NPC => "NPC (BFBB/Incredibles)",
+            AssetTemplate.Crash_Entity => "Crash Entity (CENT)",
+            AssetTemplate.Crash_Environment => "Crash Environment (CENV)",
             AssetTemplate.Villain => "Villain (Scooby)",
             AssetTemplate.MovePoint => "Move Point",
             AssetTemplate.MovePoint_Arena => "Move Point (arena, off)",

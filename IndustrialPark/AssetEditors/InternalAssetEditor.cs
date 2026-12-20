@@ -41,6 +41,9 @@ public partial class InternalAssetEditor : InternalEditor
             case AssetJSP_INFO:
                 SetupForJSPInfo();
                 break;
+            case AssetCENT:
+                SetupForCent();
+                break;
         }
 
         if (asset is IAssetCopyPasteTransformation)
@@ -117,6 +120,17 @@ public partial class InternalAssetEditor : InternalEditor
         this.toolsToolStripMenuItem.DropDownItems.Add(menuItem);
 
         return (button, menuItem);
+    }
+
+    private void SetupForCent()
+    {
+        AddRow();
+        AddTool("Place At View Position", (_, _) =>
+        {
+            var currentAsset = GetCurrentAsset<AssetCENT>();
+            currentAsset.PlaceAt(Program.Renderer.Camera.Position);
+            currentAsset.InvokePropertyChanged(true);
+        }, true);
     }
 
     private void SetupForJSPInfo()

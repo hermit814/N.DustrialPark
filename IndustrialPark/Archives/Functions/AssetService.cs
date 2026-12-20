@@ -183,6 +183,9 @@ public static class AssetService
 
             AssetType.Sound or AssetType.SoundStream => new AssetSound(AHDR),
             AssetType.SlideProperty or AssetType.SceneSettings => new AssetGenericBase(AHDR, reader),
+            AssetType.Custom when AHDR.customAssetTypeCode?.TrimEnd(' ') == AssetCENT.TypeCode => new AssetCENT(AHDR, reader),
+            AssetType.Custom when AHDR.customAssetTypeCode?.TrimEnd(' ') == AssetCENV.TypeCode => new AssetCENV(AHDR, reader),
+            AssetType.Custom when AHDR.customAssetTypeCode?.TrimEnd(' ') == AssetCrashWGEO.TypeCode => new AssetCrashWGEO(AHDR),
             AssetType.BinkVideo or AssetType.CutsceneStreamingSound or AssetType.MorphTarget or AssetType.RawImage or AssetType.UIFN or AssetType.SoundInfo or AssetType.Custom => new AssetGeneric(AHDR),
             _ => throw new Exception($"Unknown asset type ({AHDR.assetType})"),
         };
